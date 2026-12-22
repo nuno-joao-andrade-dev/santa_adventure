@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 /**
  * Unified InputManager implementing Antigravity Arcade's `handling-user-input` skill:
  * - Web Gamepad API with physical cabinet wiring remapper (B=0, A=1, Y=2, X=3, Home=8, Restart=9)
- * - Keyboard with cabinet encoder mapping (Arrows + X=A, Z=B, A/V=X, S/C=Y, H/Esc/P=Pause, R=Restart)
+ * - Keyboard with cabinet encoder mapping + WASD/E/F (Arrows/WASD + X/F/Space=A, Z=B, V/E=X, C=Y, H/Esc/P=Pause, R=Restart)
  * - Mobile touch state bridge (virtual joystick / drag + action buttons)
  * - Konami-style Easter Egg detector (Up Up Down Down Left Right Left Right B A)
  */
@@ -46,12 +46,16 @@ export class InputManager {
         const kb = this.scene.input.keyboard;
         this.cursors = kb.createCursorKeys();
         this.keys = {
-            x: kb.addKey(Phaser.Input.Keyboard.KeyCodes.X), // Button A (cabinet encoder)
-            z: kb.addKey(Phaser.Input.Keyboard.KeyCodes.Z), // Button B (cabinet encoder)
-            a: kb.addKey(Phaser.Input.Keyboard.KeyCodes.A), // Button X
-            v: kb.addKey(Phaser.Input.Keyboard.KeyCodes.V), // Button X (alt cabinet label)
-            s: kb.addKey(Phaser.Input.Keyboard.KeyCodes.S), // Button Y
-            c: kb.addKey(Phaser.Input.Keyboard.KeyCodes.C), // Button Y (alt cabinet label)
+            x: kb.addKey(Phaser.Input.Keyboard.KeyCodes.X), // Button A (cabinet encoder - Drop Gift)
+            f: kb.addKey(Phaser.Input.Keyboard.KeyCodes.F), // Button A (alt - Drop Gift)
+            z: kb.addKey(Phaser.Input.Keyboard.KeyCodes.Z), // Button B (cabinet encoder - Dash)
+            v: kb.addKey(Phaser.Input.Keyboard.KeyCodes.V), // Button X (cabinet label - Snowball / Fire)
+            e: kb.addKey(Phaser.Input.Keyboard.KeyCodes.E), // Button X (alt - Snowball / Fire)
+            c: kb.addKey(Phaser.Input.Keyboard.KeyCodes.C), // Button Y (cabinet label - Fever)
+            w: kb.addKey(Phaser.Input.Keyboard.KeyCodes.W), // Move Up (WASD)
+            a: kb.addKey(Phaser.Input.Keyboard.KeyCodes.A), // Move Left (WASD)
+            s: kb.addKey(Phaser.Input.Keyboard.KeyCodes.S), // Move Down (WASD)
+            d: kb.addKey(Phaser.Input.Keyboard.KeyCodes.D), // Move Right (WASD)
             h: kb.addKey(Phaser.Input.Keyboard.KeyCodes.H), // Home / Pause
             r: kb.addKey(Phaser.Input.Keyboard.KeyCodes.R), // Restart
             esc: kb.addKey(Phaser.Input.Keyboard.KeyCodes.ESC),
@@ -133,11 +137,11 @@ export class InputManager {
         let moveX = this.touchState.moveX;
         let moveY = this.touchState.moveY;
 
-        if (this.cursors.left.isDown) moveX = -1;
-        else if (this.cursors.right.isDown) moveX = 1;
+        if (this.cursors.left.isDown || this.keys.a.isDown) moveX = -1;
+        else if (this.cursors.right.isDown || this.keys.d.isDown) moveX = 1;
 
-        if (this.cursors.up.isDown) moveY = -1;
-        else if (this.cursors.down.isDown) moveY = 1;
+        if (this.cursors.up.isDown || this.keys.w.isDown) moveY = -1;
+        else if (this.cursors.down.isDown || this.keys.s.isDown) moveY = 1;
 
         if (pad) {
             const axX = pad.axes && pad.axes.length > 0 ? pad.axes[0].getValue() : 0;
@@ -164,6 +168,7 @@ export class InputManager {
 
         const A = Boolean(
             this.keys.x.isDown ||
+            this.keys.f.isDown ||
             this.keys.space.isDown ||
             this.keys.enter.isDown ||
             this.touchState.A ||
@@ -175,13 +180,12 @@ export class InputManager {
             (pad && (pad.B || pad.isButtonDown(1)))
         );
         const X = Boolean(
-            this.keys.a.isDown ||
             this.keys.v.isDown ||
+            this.keys.e.isDown ||
             this.touchState.X ||
             (pad && (pad.X || pad.isButtonDown(2)))
         );
         const Y = Boolean(
-            this.keys.s.isDown ||
             this.keys.c.isDown ||
             this.touchState.Y ||
             (pad && (pad.Y || pad.isButtonDown(3)))

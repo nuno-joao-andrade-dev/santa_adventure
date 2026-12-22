@@ -14,10 +14,12 @@ https://nuno-joao-andrade-dev.github.io/santa_adventure/
 | Action | Keyboard | Gamepad |
 | --- | --- | --- |
 | Move | Arrow Keys / WASD | D-Pad / Left Stick |
-| Drop Gift (A) | Space / Z / J | A |
-| Dash (B) | Shift / X / K | B |
-| Snowball (X) | C / U | X |
-| Fever (Y) | V / I | Y |
+| Drop Gift (A) | X / F / Space / Enter | A |
+| Dash (B) | Z | B |
+| Snowball / Fire (X) | V / E | X |
+| Fever (Y) | C | Y |
+| Pause / Home | H / Esc / P | Home (Button 8) |
+| Restart | R | Restart (Button 9) |
 
 ## Development
 

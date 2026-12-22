@@ -178,7 +178,7 @@ export class TitleScene extends Phaser.Scene {
         box(dpadX - 40, dpadY, '<');
         box(dpadX + 40, dpadY, '>');
         this.add
-            .text(dpadX, dpadY + 66, 'MOVE: STICK / D-PAD / ARROWS', {
+            .text(dpadX, dpadY + 66, 'MOVE: STICK / ARROWS / WASD', {
                 fontFamily: 'Pixelate',
                 fontSize: '15px',
                 color: '#cbd5e1',
@@ -198,10 +198,10 @@ export class TitleScene extends Phaser.Scene {
                 .setOrigin(0, 0.5);
         };
 
-        faceBtn(padX - 115, padY - 30, 'A', 0xff595e, 'DROP GIFT  [X]');
-        faceBtn(padX - 115, padY + 26, 'B', 0x00e5ff, 'DASH       [Z]');
-        faceBtn(padX + 125, padY - 30, 'X', 0x7cfc00, 'SNOWBALL [A/V]');
-        faceBtn(padX + 125, padY + 26, 'Y', 0xffd700, 'FEVER    [S/C]');
+        faceBtn(padX - 115, padY - 30, 'A', 0xff595e, 'DROP GIFT [X/F]');
+        faceBtn(padX - 115, padY + 26, 'B', 0x00e5ff, 'DASH      [Z]');
+        faceBtn(padX + 125, padY - 30, 'X', 0x7cfc00, 'SNOWBALL  [V/E]');
+        faceBtn(padX + 125, padY + 26, 'Y', 0xffd700, 'FEVER     [C]');
 
         this.add
             .text(padX + 75, padY + 66, 'PAUSE: [H/ESC]   RESTART: [R]', {
