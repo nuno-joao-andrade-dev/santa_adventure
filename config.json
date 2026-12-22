@@ -1,0 +1,10 @@
+{
+  "title": "Santa's Adventure",
+  "objective": "Fly Santa's sleigh across 5 winter biomes, drop gifts down chimneys for combos, dodge hazards, defeat festive bosses, and set a high score.",
+  "controls": {
+    "A": "Drop Gift",
+    "B": "Dash",
+    "X": "Snowball",
+    "Y": "Fever"
+  }
+}
