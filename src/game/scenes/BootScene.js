@@ -7,6 +7,10 @@ export class BootScene extends Phaser.Scene {
         super('BootScene');
     }
 
+    preload() {
+        this.load.image('nja_logo', './assets/images/nja-logo.jpeg');
+    }
+
     create() {
         this.cameras.main.setBackgroundColor('#000000');
         HighScoreManager.ensureInitialized(this.registry);
@@ -15,10 +19,10 @@ export class BootScene extends Phaser.Scene {
         // Wait briefly for Pixelate font so all retro text renders crisply
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(() => {
-                this.scene.start('TitleScene');
+                this.scene.start('SplashScene');
             });
         } else {
-            this.scene.start('TitleScene');
+            this.scene.start('SplashScene');
         }
     }
 }

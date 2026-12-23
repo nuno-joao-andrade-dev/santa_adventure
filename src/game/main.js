@@ -3,6 +3,7 @@ import { GAME_HEIGHT, GAME_WIDTH } from './data/biomes.js';
 import { CRTPipeline } from './shaders/CRTShader.js';
 import { EasterEggPipeline } from './shaders/EasterEggShader.js';
 import { BootScene } from './scenes/BootScene.js';
+import { SplashScene } from './scenes/SplashScene.js';
 import { TitleScene } from './scenes/TitleScene.js';
 import { GameScene } from './scenes/GameScene.js';
 import { HUDScene } from './scenes/HUDScene.js';
@@ -28,7 +29,7 @@ const config = {
         CRTPipeline,
         EasterEggPipeline,
     },
-    scene: [BootScene, TitleScene, GameScene, HUDScene, GameOverScene],
+    scene: [BootScene, SplashScene, TitleScene, GameScene, HUDScene, GameOverScene],
 };
 
 export const StartGame = (parent) => {
